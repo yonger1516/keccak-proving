@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Cubic 5 6 is satisfiable: the first k=32 descent endpoint is not dead",
+  "claim": "The selected theorem Contribution.result proves PackingReduction.Cubic 5 6. It constructs GF(2)-linear maps e : V 5 -> P and p : P -> V 5 such that e has degree < 6 on every input, p recovers every coordinate product, and for every output i there is a nonzero annihilator g_i with degree < 4 and p (g_i * q) i = 0 for every q of degree < 8. The witness uses the pr-14 GapOne embedding/projection and the five annihilators [10,15,7,11,11]. Consequently the first endpoint (5,6) of the fourteen cubic cases in pr-23 is satisfiable, so the endpoint-elimination route in pr-63 cannot start by ruling out (5,6). This does not assert that K32Descent is false and does not prove d*(32)=52.",
+  "novelty": "pr-14 proves the sharp FiveInSix recovery threshold but does not exhibit cubic annihilators. pr-23 reduces the arbitrary 16/23 packing frontier to fourteen cubic reader cases and leaves each case open. This contribution formalizes the (5,6) case with an explicit machine-checked certificate: the pr-14 embedding/projection, the five nonzero Short 4 annihilators, and the finite monomial checks from which linearity extends the annihilation to all Short 8 q. It clears one of the fourteen terminal cases and identifies a concrete obstruction to the first step of pr-63, without solving the other thirteen cases or the width frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/14",
+      "relationship": "Credited GapOne contribution; supplies the explicit five-in-six embedding/projection used as the witness and the degree-six recovery law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/23",
+      "relationship": "Credited cubic-reader reduction; defines PackingReduction.Cubic and lists (5,6) among the fourteen terminal cases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/63",
+      "relationship": "States the k=32 descent claim whose first endpoint-elimination step is (5,6); this result shows that step cannot rule the endpoint out."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/76",
+      "relationship": "Earlier research note that identified the witness; this formal bundle replaces the numerical audit with a six-kernel Lean certificate."
+    }
+  ],
+  "research_direction": "D2 Goal10 / k=32 packing descent: close the first cubic endpoint (5,6) of the pr-23 terminal list by a formal annihilator certificate.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/14",
+        "title": "Determine the sharp one-extra-coefficient RMFE threshold even for nonlinear decoders",
+        "authors": [
+          "Edgars Nemše, assisted by Codex"
+        ],
+        "relationship": "Credited formal GapOne result; source of the five-in-six embedding/projection and recovery law.",
+        "priority_evidence": "Merged and credited on the native Keccak ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/23",
+        "title": "Shorten arbitrary binary polynomial packings and reduce width 23 to fourteen cubic cases",
+        "authors": [
+          "MuncleUscles/keccak-proving contributors"
+        ],
+        "relationship": "Credited formal reduction that defines the Cubic predicate and the fourteen terminal endpoints.",
+        "priority_evidence": "Merged and credited on the native Keccak ledger."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/63",
+        "title": "K32 descent endpoint elimination",
+        "authors": [
+          "MuncleUscles/keccak-proving contributors"
+        ],
+        "relationship": "Public claim that ruling out six +6 cubic cases would prove the lower bound; this contribution refutes the first endpoint as a dead end.",
+        "priority_evidence": "Public open PR at the time of submission."
+      }
+    ],
+    "discovery_basis": "Reviewed the credited pr-14 GapOne artifact and pr-23 Cubic definition, then checked the explicit basis and projection columns against the Cubic annihilation condition row by row. The formal proof re-verifies the five product rows by finite decision, proves the degree and recovery laws, and checks all 200 monomial annihilation obligations before extending by linearity. No global priority is claimed for the endpoint observation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cubic56-formal.json",
+    "reproduce": "Run the pinned pnp check research/submissions/cubic56-formal.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-14-69033edbeea3-7fbd822cea83",
+      "use": "Imports GapOne.embedding, GapOne.projection, GapOne.synth, GapOne.basis and GapOne.synth_coeff; the proof re-verifies the product law and degree bound for the explicit maps.",
+      "importance": "Provides the five-in-six witness and the coefficient-synthesis API used by the formal certificate."
+    },
+    {
+      "id": "pr-23-63ab5a6e0a98-00cfaa4228a2",
+      "use": "Imports PackingReduction.Cubic, Works, Short and Additive; the selected theorem proves the exact Cubic 5 6 target.",
+      "importance": "Defines the terminal predicate and its fourteen-case context."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xAfc7333a001d06FBCe97D77CdBB43411c36eDb31",
+    "contributions": "Derived the endpoint audit, selected the five annihilators, and formalized the embedding/projection product law, degree bound, monomial checks and linear extension. The GapOne witness and the Cubic definition are separately credited."
+  },
+  "limitations": "Establishes only Cubic 5 6. It does not settle the other thirteen cubic endpoints, does not prove K32Descent invalid, and does not establish d*(32)=52 or any wider packing-width frontier. The result is conditional on the exact PackingReduction definitions and the credited pr-14 witness; no cryptographic or implementation claim is made."
+}
